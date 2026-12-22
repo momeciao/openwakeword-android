@@ -341,8 +341,9 @@ class OpenWakeWord private constructor(
                 val features = ArrayList<FloatArray>(FEATURE_WINDOW)
                 for (i in fStart until featureBuffer.size) features.add(featureBuffer[i])
 
-                val score = runWakeWordModel(features)
-                if (score >= threshold) {
+                val score = runWakeWordModel(features)               
+Log.d("JARVIS_SCORE", "Prediction $predictionCount: score=$score")
+if (score >= threshold) {
                     val now = System.currentTimeMillis()
                     if (now - lastDetectionTime > debounceMs) {
                         lastDetectionTime = now
